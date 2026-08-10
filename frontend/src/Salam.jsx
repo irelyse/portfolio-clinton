@@ -10,99 +10,6 @@ import {
 
 const ADMIN_PASSWORD = "Khakhi@2025";
 
-const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@400;700&display=swap');
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:#f5f5f5}
-.sk-portal{font-family:'Roboto',Arial,sans-serif;color:#333;background:#f5f5f5;overflow-x:hidden}
-.sk-portal img{max-width:100%;display:block}
-.sk-portal a{text-decoration:none;color:inherit}
-.sk-portal ul{list-style:none}
-.top-bar{background:#1a1a1a;color:#ccc;font-size:.78rem;padding:.45rem 0}
-.top-bar-inner{max-width:1200px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
-.header{background:linear-gradient(135deg,#8b0000 0%,#c0392b 50%,#a93226 100%);padding:1.2rem 0;position:relative;overflow:hidden}
-.header-inner{max-width:1200px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;position:relative;z-index:1}
-.logo{font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;color:#fff;line-height:1}
-.logo-sub{font-size:.72rem;color:rgba(255,255,255,.85);font-style:italic;margin-top:.25rem}
-.banner-ad{flex:1;max-width:520px;min-height:90px;background:rgba(0,0,0,.35);border:2px dashed rgba(255,255,255,.3);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:.8rem}
-.nav{background:white;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.nav-links{display:flex;align-items:center;flex-wrap:wrap}
-.nav-link{font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:500;color:#fff;padding:.85rem 1rem;letter-spacing:.06em;text-transform:uppercase;transition:.25s;cursor:pointer;border:none;background:none;display:flex;align-items:center;gap:.3rem}
-.nav-link:hover,.nav-link.active{background:#c0392b;color:#fff}
-.hamburger{display:none;background:none;border:none;color:#fff;cursor:pointer;padding:.5rem;font-size:1.4rem}
-.tags-bar{background:#fff;border-bottom:1px solid #eee;padding:.6rem 0}
-.tags-inner{max-width:1200px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-.tag{font-size:.72rem;color:#666;padding:.25rem .65rem;border:1px solid #ddd;border-radius:2px;white-space:nowrap;background:#fafafa}
-.breaking{background:#fff;border-bottom:2px solid #eee;padding:.55rem 0}
-.breaking-inner{max-width:1200px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;gap:.8rem;overflow:hidden}
-.breaking-label{font-family:'Oswald',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#c0392b;color:#fff;padding:.3rem .7rem;white-space:nowrap;display:flex;align-items:center;gap:.4rem;flex-shrink:0}
-.breaking-dot{width:8px;height:8px;background:#fff;border-radius:50%;animation:pulse 1.2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.breaking-ticker{flex:1;overflow:hidden}
-.breaking-track{display:flex;gap:3rem;animation:ticker 35s linear infinite;white-space:nowrap}
-@keyframes ticker{to{transform:translateX(-50%)}}
-.breaking-track span{font-size:.82rem;color:#333}
-.main-wrap{max-width:1200px;margin:0 auto;padding:1.5rem 1rem}
-.top-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-bottom:2.5rem}
-@media(min-width:900px){.top-grid{grid-template-columns:280px 1fr 280px}}
-.section-title{font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:600;color:#333;text-transform:uppercase;letter-spacing:.04em;padding-bottom:.55rem;border-bottom:2px solid #c0392b;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
-.section-title::before{content:'';width:4px;height:18px;background:#c0392b;display:inline-block}
-.pick-card{background:#fff;border-radius:4px;overflow:hidden;margin-bottom:1rem;box-shadow:0 1px 4px rgba(0,0,0,.08);transition:.3s;cursor:pointer}
-.pick-card:hover{transform:translateY(-3px)}
-.pick-img{height:140px;background-size:cover;background-position:center}
-.pick-body{padding:.75rem}
-.pick-tag{font-size:.6rem;font-weight:700;color:#c0392b;text-transform:uppercase}
-.pick-title{font-family:'Oswald',sans-serif;font-size:.92rem;font-weight:600;line-height:1.3;color:#222;margin-bottom:.4rem}
-.hero-news{position:relative;border-radius:4px;overflow:hidden;height:420px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.15)}
-.hero-news-img{width:100%;height:100%;background-size:cover;background-position:center;transition:.6s}
-.hero-news:hover .hero-news-img{transform:scale(1.04)}
-.hero-news-overlay{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.85));display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem}
-.hero-tag{font-size:.65rem;font-weight:700;color:#fff;background:#c0392b;padding:.2rem .5rem;text-transform:uppercase}
-.hero-title{font-family:'Oswald',sans-serif;font-size:clamp(1.3rem,3vw,2rem);font-weight:700;color:#fff;line-height:1.2;margin-bottom:.5rem}
-.hero-meta{font-size:.75rem;color:rgba(255,255,255,.8);display:flex;gap:.6rem}
-.trend-item{display:flex;gap:.7rem;padding:.7rem 0;border-bottom:1px solid #eee;cursor:pointer}
-.trend-num{font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:#c0392b;width:28px}
-.trend-thumb{width:70px;height:55px;background-size:cover;background-position:center;border-radius:3px;flex-shrink:0}
-.trend-title{font-size:.82rem;font-weight:500;line-height:1.35;color:#333}
-.featured-grid{display:grid;grid-template-columns:1fr;gap:1.2rem}
-@media(min-width:600px){.featured-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:900px){.featured-grid{grid-template-columns:repeat(4,1fr)}}
-.feat-card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);transition:.3s;cursor:pointer}
-.feat-img{height:180px;background-size:cover;background-position:center;position:relative}
-.feat-img .read-badge{position:absolute;bottom:.6rem;left:.6rem;background:#c0392b;color:#fff;font-size:.65rem;font-weight:700;padding:.2rem .5rem}
-.feat-body{padding:.85rem}
-.feat-title{font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:600;line-height:1.3;color:#222;margin-bottom:.4rem}
-.express-grid{display:grid;grid-template-columns:1fr;gap:2rem;margin-bottom:2.5rem}
-@media(min-width:900px){.express-grid{grid-template-columns:1fr 1fr}}
-.express-main{display:flex;gap:1rem;margin-bottom:1.2rem;background:#fff;padding:.8rem;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer}
-.express-main-img{width:180px;height:140px;background-size:cover;background-position:center;border-radius:3px;flex-shrink:0}
-.express-item{display:flex;gap:.7rem;background:#fff;padding:.6rem;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer}
-.express-item-img{width:100px;height:75px;background-size:cover;background-position:center;border-radius:3px;flex-shrink:0}
-.express-item-title{font-size:.82rem;font-weight:600;line-height:1.3;color:#222}
-.single-wrap{max-width:1200px;margin:0 auto;padding:1.5rem 1rem;display:grid;grid-template-columns:1fr;gap:2rem}
-@media(min-width:1000px){.single-wrap{grid-template-columns:1fr 340px}}
-.single-cat{display:inline-block;background:#c0392b;color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .6rem;margin-bottom:.8rem}
-.single-title{font-family:'Oswald',sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;line-height:1.2;color:#111;margin-bottom:.8rem}
-.single-meta{font-size:.78rem;color:#777;display:flex;gap:.8rem;flex-wrap:wrap;padding-bottom:1rem;border-bottom:1px solid #eee;margin-bottom:1.2rem}
-.single-img{width:100%;height:420px;object-fit:cover;border-radius:4px;margin-bottom:1.5rem}
-.single-content p{font-size:1.02rem;line-height:1.8;color:#333;margin-bottom:1.1rem}
-.single-content blockquote{border-left:4px solid #c0392b;background:#fff;padding:1rem 1.2rem;margin:1.5rem 0;font-style:italic;color:#444}
-.footer{background:#111;color:#ccc;padding:2.5rem 0 0}
-.footer-inner{max-width:1200px;margin:0 auto;padding:0 1rem;display:grid;grid-template-columns:1fr;gap:2rem}
-@media(min-width:1000px){.footer-inner{grid-template-columns:1.5fr 1fr 1fr 1fr}}
-.footer h4{font-family:'Oswald',sans-serif;color:#fff;border-bottom:2px solid #c0392b;padding-bottom:.5rem;margin-bottom:1rem}
-.admin-wrap{max-width:820px;margin:2rem auto;background:#fff;padding:1.5rem;border-radius:6px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-.admin-label{font-size:.82rem;font-weight:700;color:#333;margin-bottom:.3rem;display:block}
-.admin-input{width:100%;padding:.7rem .8rem;border:1px solid #ddd;border-radius:4px;margin-bottom:1rem;font-family:'Roboto',sans-serif;font-size:.9rem}
-.admin-input:focus{outline:none;border-color:#c0392b}
-.admin-btn{background:#c0392b;color:#fff;border:none;padding:.75rem 1.4rem;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:3px}
-.admin-btn:hover{background:#a93226}
-@media(max-width:899px){.hamburger{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#111;flex-direction:column}.nav-links.open{display:flex}}
-@media(max-width:900px){.admin-home-btn{display:inline}}
-`;
-
 const INITIAL_NEWS = [
   {
     id: 1,
@@ -186,7 +93,9 @@ function Header() {
     <header className="header">
       <div className="header-inner">
         <div>
-          <div className="logo">Salam Khakhi</div>
+          <div className="logo">
+            <img src="/assets/img/logo.jpeg" alt=""  style={{width:"200px", height:"100px"}}/>
+          </div>
           <div className="logo-sub">
             India's Dedicated Police News Network — सलाम खाकी
           </div>
@@ -344,7 +253,7 @@ function HomePage({ newsList }) {
           <div
             className="hero-news-img"
             style={{ backgroundImage: `url(${hero.image})` }}
-          />
+          /> 
           <div className="hero-news-overlay">
             <span className="hero-tag">{hero.category}</span>
             <h2 className="hero-title">{hero.title}</h2>
