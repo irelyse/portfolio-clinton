@@ -20,7 +20,7 @@ const EducationSkills = () => {
                 <p className="font-semibold text-sm md:text-base">{edu.degree}</p>
                 <p className="text-gray-500 text-xs mt-1">{edu.place}</p>
               </div>
-              <span className="text-brand-red text-xs whitespace-nowrap font-medium">
+              <span className="text-brand-orange text-xs whitespace-nowrap font-medium">
                 {edu.duration}
               </span>
             </div>

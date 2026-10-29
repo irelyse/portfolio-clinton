@@ -1,14 +1,14 @@
 import { useRef, useEffect } from "react";
-import { Globe, Sparkles } from "lucide-react";
+import { Globe } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { profile, stats } from "../data/portfolioData";
 import Navbar from "./Navbar";
 
-
 const Hero = () => {
   const containerRef = useRef(null);
   const imageRef = useRef(null);
+
   useEffect(() => {
     gsap.to(imageRef.current, {
       y: -10,
@@ -18,6 +18,7 @@ const Hero = () => {
       yoyo: true,
     });
   }, []);
+
   useGSAP(
     () => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -38,50 +39,50 @@ const Hero = () => {
     >
       <Navbar />
 
-      <div className="relative min-h-[45px] sm:min-h-[650px] md:min-h-[720px] lg:min-h-[780px]">
+      <div className="relative min-h-[500px] sm:min-h-[650px] md:min-h-[720px] lg:min-h-[780px]">
         {/* Giant background heading */}
         <h1
           aria-hidden="true"
           className="
-      hero-bg-text
-      pointer-events-none
-      select-none
-      absolute
-      inset-x-0
-      top-[28%]
-      sm:top-[25%]
-      md:top-[18%]
-      lg:top-[12%]
-      text-center
-      font-display
-      leading-[0.78]
-      bg-red-gradient
-      bg-clip-text
-      text-transparent
-      text-[22vw]
-      sm:text-[20vw]
-      md:text-[16vw]
-      lg:text-[13vw]
-      [transform:scaleY(2.8)]
-      lg:[transform:scaleY(3)]
-      portfolio
-      "
+            hero-bg-text
+            pointer-events-none
+            select-none
+            absolute
+            inset-x-0
+            top-[18%]
+            sm:top-[16%]
+            md:top-[12%]
+            lg:top-[8%]
+            z-[1]
+            text-center
+            font-display
+            font-black
+            leading-[0.85]
+            tracking-tight
+            bg-red-gradient
+            bg-clip-text
+            text-transparent
+            text-[16vw]
+            sm:text-[15vw]
+            md:text-[13vw]
+            lg:text-[11vw]
+            [transform:scaleY(1.45)]
+            md:[transform:scaleY(1.65)]
+          "
         >
           PORTFOLIO
         </h1>
 
-        {/* Portrait */}
-
-        <div className="">
-          <div className="relative">
-            <img
-              ref={imageRef}
-              src={profile.photo}
-              alt={`${profile.firstName} ${profile.lastName}`}
-              className="absolute lg:top-[-50px] lg:left-[24%] md:rigth-[10%] hero-img md:top-[70px] sm:top-[80px]"
-            />
-          </div>
+        {/* Hero Portrait */}
+        <div className="hero-photo pointer-events-none z-10 absolute left-1/2 -translate-x-1/2 md:translate-x-0 md:left-auto md:right-[15%] lg:right-[20%] xl:right-[24%] bottom-0 flex justify-center items-end">
+          <img
+            ref={imageRef}
+            src={profile.photo}
+            alt={`${profile.firstName} ${profile.lastName}`}
+            className="hero-img max-h-[380px] sm:max-h-[480px] md:max-h-[580px] lg:max-h-[660px] xl:max-h-[720px] w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,0,0,0.7)]"
+          />
         </div>
+
         {/* Stats */}
         <div
           className="
@@ -108,7 +109,7 @@ const Hero = () => {
               text-2xl
               xl:text-3xl
               font-display
-              text-brand-red
+              text-brand-blue
               [transform:scaleY(2)]
               origin-center
               "
@@ -116,7 +117,7 @@ const Hero = () => {
                   {s.value}
                 </span>
 
-                <span className="text-lg xl:text-xl text-brand-red ml-1">
+                <span className="text-lg xl:text-xl text-brand-orange ml-1 font-bold">
                   +
                 </span>
               </p>
@@ -138,32 +139,6 @@ const Hero = () => {
               </p>
             </div>
           ))}
-        </div>
-
-        {/* Quote */}
-        <div
-          className="
-      hero-item
-      hidden
-      lg:flex
-      items-start
-      gap-3
-      absolute
-      right-28
-      xl:right-44
-      top-52
-      xl:top-64
-      z-20
-      max-w-[170px]
-      "
-        >
-          <div className="mt-1 w-9 h-9 rounded-full border border-brand-white flex items-center justify-center shrink-0">
-            <Sparkles size={14} className="text-brand-white" />
-          </div>
-
-          <p className="text-sm text-gray-400 leading-relaxed">
-            {profile.quoteBubble}
-          </p>
         </div>
 
         {/* Main Intro */}
@@ -218,13 +193,11 @@ const Hero = () => {
                 <br />
                 {profile.lastName}
               </h2>
-
-
             </div>
             <p
               className="
         hero-item
-        text-brand-red
+        text-brand-orange
         font-bold
         text-xs
         sm:text-sm
@@ -264,7 +237,7 @@ const Hero = () => {
         tracking-wide
         "
               >
-                <Globe size={14} className="text-brand-red" />
+                <Globe size={14} className="text-brand-blue" />
                 {profile.availability}
               </div>
             </div>
@@ -276,6 +249,3 @@ const Hero = () => {
 };
 
 export default Hero;
-
-
-

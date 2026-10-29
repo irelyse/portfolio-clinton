@@ -12,7 +12,7 @@ const Projects = () => {
           <h2 className="font-display text-2xl md:text-3xl">SELECTED PROJECTS</h2>
           <a
             href="#projects"
-            className="hidden sm:flex items-center gap-2 text-xs tracking-widest text-gray-400 hover:text-brand-red transition-colors"
+            className="hidden sm:flex items-center gap-2 text-xs tracking-widest text-gray-400 hover:text-brand-orange transition-colors"
           >
             VIEW ALL PROJECTS <ArrowRight size={14} />
           </a>
@@ -37,7 +37,7 @@ const Projects = () => {
 
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-brand-red font-display text-sm mr-3">
+                  <span className="text-brand-blue font-display text-sm mr-3 font-bold">
                     {project.number}
                   </span>
                   <span className="font-semibold tracking-wide">{project.title}</span>
@@ -47,7 +47,7 @@ const Projects = () => {
                 </div>
                 <ArrowRight
                   size={18}
-                  className="text-gray-500 group-hover:text-brand-red group-hover:translate-x-1 transition-all duration-300"
+                  className="text-gray-500 group-hover:text-brand-orange group-hover:translate-x-1 transition-all duration-300"
                 />
               </div>
             </a>

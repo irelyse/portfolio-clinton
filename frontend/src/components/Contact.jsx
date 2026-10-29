@@ -28,16 +28,22 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus({ state: "loading", text: "" });
+
     try {
-      const res = await sendContactMessage(form);
-      console.log("API Data", res.data)
-      setStatus({ state: "success", text: res.message });
-      setForm({ name: "", email: "", subject: "", message: "" });
+      const res = await sendContactMessage(e.target);
+      if (res.success) {
+        setStatus({ state: "success", text: "Message sent successfully!" });
+        setForm({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setStatus({
+          state: "error",
+          text: res.message || "Failed to send message. Please try again.",
+        });
+      }
     } catch (err) {
       setStatus({
         state: "error",
-        text:
-          err.response?.data?.message || "Try again",
+        text: err.message || "Something went wrong. Please try again.",
       });
     }
   };
@@ -64,7 +70,7 @@ const Contact = () => {
                 className="flex items-center gap-3 text-sm text-gray-300"
               >
                 <span className="w-9 h-9 rounded-full border border-base-border flex items-center justify-center shrink-0">
-                  <Icon size={15} className="text-brand-red" />
+                  <Icon size={15} className="text-brand-blue" />
                 </span>
                 {contact[label]}
               </div>
@@ -73,7 +79,7 @@ const Contact = () => {
 
           <a
             href="#contact-form"
-            className="reveal-item inline-flex items-center gap-2 text-brand-red text-sm tracking-widest font-medium"
+            className="reveal-item inline-flex items-center gap-2 text-brand-orange text-sm tracking-widest font-medium hover:text-brand-orange-light transition-colors"
           >
             <ArrowRight size={16} /> {contact.ctaLine}
           </a>
@@ -98,7 +104,7 @@ const Contact = () => {
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Your Name"
-                className="bg-base-panel border border-base-border rounded-lg px-4 py-3 text-sm outline-none focus:border-brand-red transition-colors"
+                className="bg-base-panel border border-base-border rounded-lg px-4 py-3 text-sm outline-none focus:border-brand-blue transition-colors"
               />
               <input
                 required
@@ -107,7 +113,7 @@ const Contact = () => {
                 value={form.email}
                 onChange={handleChange}
                 placeholder="Your Email"
-                className="bg-base-panel border border-base-border rounded-lg px-4 py-3 text-sm outline-none focus:border-brand-red transition-colors"
+                className="bg-base-panel border border-base-border rounded-lg px-4 py-3 text-sm outline-none focus:border-brand-blue transition-colors"
               />
             </div>
             <input
@@ -115,7 +121,7 @@ const Contact = () => {
               value={form.subject}
               onChange={handleChange}
               placeholder="Subject"
-              className="w-full bg-base-panel border border-base-border rounded-lg px-4 py-3 text-sm outline-none focus:border-brand-red transition-colors"
+              className="w-full bg-base-panel border border-base-border rounded-lg px-4 py-3 text-sm outline-none focus:border-brand-blue transition-colors"
             />
             <textarea
               required
@@ -124,12 +130,12 @@ const Contact = () => {
               value={form.message}
               onChange={handleChange}
               placeholder="Your Message"
-              className="w-full bg-base-panel border border-base-border rounded-lg px-4 py-3 text-sm outline-none focus:border-brand-red transition-colors resize-none"
+              className="w-full bg-base-panel border border-base-border rounded-lg px-4 py-3 text-sm outline-none focus:border-brand-blue transition-colors resize-none"
             />
             <button
               type="submit"
               disabled={status.state === "loading"}
-              className="w-full bg-brand-red hover:bg-brand-red-light transition-colors rounded-lg py-3 text-sm font-semibold tracking-wide disabled:opacity-60"
+              className="w-full bg-gradient-to-r from-brand-blue to-brand-orange hover:from-brand-blue-light hover:to-brand-orange-light text-black font-bold tracking-wider rounded-lg py-3 text-sm transition-all shadow-[0_4px_20px_rgba(0,210,255,0.25)] disabled:opacity-60 cursor-pointer"
             >
               {status.state === "loading" ? "SENDING..." : "SEND MESSAGE"}
             </button>

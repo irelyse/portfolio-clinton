@@ -1,16 +1,15 @@
 export const profile = {
   greeting: "Hello, I'm",
-  firstName: "RITIK",
-  lastName: "PAL",
-  role: "WEB DEVELOPER & DESIGNER",
-  tagTop: "WEB DEVELOPER",
-  tagBottom: "WEB DESIGNER",
+  firstName: "NSENGIYUMVA",
+  lastName: "CLINTON",
+  role: "COMPUTER SYSTEM & ARCHITECTURE",
+  tagTop: "COMPUTER SYSTEM",
+  tagBottom: "ARCHITECTURE",
   availableBadge: "AVAILABLE FOR FREELANCE",
   description:
-    "I design and build stylish, user-focused web experiences that combine creativity with strategy. Passionate about clean design, smooth interactions, and details that make a difference.",
+    "Specialized in computer systems and architecture. Passionate about system engineering, computer hardware-software architecture, and building reliable modern digital solutions.",
   availability: "AVAILABLE WORLDWIDE",
-  photo: "/assets/img/portfolio.png",
-  quoteBubble: "Turning ideas into powerful digital experiences.",
+  photo: "/assets/img/hero.png",
 };
 
 export const stats = [
@@ -22,44 +21,43 @@ export const stats = [
 export const projects = [
   {
     number: "01",
-    title: "NEWSWEB",
-    category: "NEWS WEBSITE",
+    title: "RISC-V PIPELINE ARCH",
+    category: "CPU MICROARCHITECTURE & SIMULATION",
     image:
-      "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800&q=80",
-    link: "https://news-app-eta-umber.vercel.app/",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
+    link: "#",
   },
   {
     number: "02",
-    title: "NCR",
-    category: "Real Estate WEBSITE",
+    title: "DISTRIBUTED NODE CLUSTER",
+    category: "SYSTEM INFRASTRUCTURE & NETWORKING",
     image:
-      "/assets/img/Real-Estate.jpeg",
-    link: "https://real-estate-sand-five.vercel.app/",
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
+    link: "#",
   },
   {
     number: "03",
-    title: "URBANIC",
-    category: "FASHION MAGAZINE",
+    title: "SYS-CACHE & CONTROLLER",
+    category: "HARDWARE-SOFTWARE ARCHITECTURE",
     image:
-      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80",
+      "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=800&q=80",
     link: "#",
   },
 ];
 
 export const education = [
   {
-    degree: "B.Tech. in Computer Science & Engineering",
-    place: "Dr. A. P. J. Abdul Kalam Technical University",
-    duration: "2021 - 2025",
-  },
-  {
-    degree: "MERN Certification",
-    place: "DUCAT Noida Sec-16",
-    duration: "2024 - 2025",
+    degree: "Computer System and Architecture",
+    place: "Technical & Computer Studies",
+    duration: "Certified",
   },
 ];
 
 export const skills = [
+  "Computer Systems",
+  "Computer Architecture",
+  "Hardware & Networking",
+  "System Troubleshooting",
   "HTML",
   "CSS",
   "JavaScript",
@@ -68,10 +66,6 @@ export const skills = [
   "NodeJs",
   "ExpressJs",
   "RestAPI",
-  "Web Development",
-  "Frontend",
-  "Backend",
-  "Hooks"
 ];
 
 // Icon key lucide-react ke icon name se match karta hai (WorkProcess.jsx me use hota hai)
@@ -109,20 +103,94 @@ export const workProcess = [
 ];
 
 export const quote = {
-  text: "Good design is not just how it looks, but how it works.",
-  signature: "Ritik Pal",
+  text: "Good design and strong architecture are the foundation of great technology.",
+  signature: "Nsengiyumva Clinton",
   closingLine: "LET'S CREATE SOMETHING GREAT TOGETHER.",
 };
 
+export const reviews = [
+  {
+    id: "review-1",
+    name: "Aline Uwase",
+    role: "Product Manager, Kigali Tech",
+    rating: 5,
+    date: "Sep 2026",
+    comment:
+      "Clinton turned a messy system brief into a clear architecture plan. The RISC-V pipeline work was documented well and easy for our team to follow.",
+    response: {
+      author: "Nsengiyumva Clinton",
+      date: "Sep 2026",
+      text: "Thank you, Aline. Glad the architecture notes helped the team ship faster. Happy to refine the next pipeline stage with you.",
+    },
+  },
+  {
+    id: "review-2",
+    name: "Jean Bosco",
+    role: "Systems Engineer",
+    rating: 5,
+    date: "Aug 2026",
+    comment:
+      "Reliable on hardware-software integration. He explained cache and controller trade-offs in a way that made our infrastructure decisions obvious.",
+    response: {
+      author: "Nsengiyumva Clinton",
+      date: "Aug 2026",
+      text: "Appreciate the kind words, Jean. Those controller constraints were the interesting part — looking forward to the cluster follow-up.",
+    },
+  },
+  {
+    id: "review-3",
+    name: "Sarah Nkusi",
+    role: "Founder, NodeLab",
+    rating: 4,
+    date: "Jul 2026",
+    comment:
+      "Clean communication and solid delivery on our distributed node setup. Would have loved a bit more dashboard polish, but the core system is stable.",
+    response: {
+      author: "Nsengiyumva Clinton",
+      date: "Jul 2026",
+      text: "Thanks for the honest feedback, Sarah. The next iteration will include a tighter ops dashboard without touching the stable cluster core.",
+    },
+  },
+];
+
 export const contact = {
-  email: "Ritikpal227@gmail.com",
-  website: "github.com/Ritikpal63",
-  phone: "+91 6397570217",
-  location: "Noida, India",
+  email: "niclinton586@gmail.com",
+  website: "github.com/niclinton586",
+  phone: "+250 781 676 200",
+  location: "Kigali, Rwanda",
   ctaLine: "AVAILABLE FOR FREELANCE",
   heading: "LET'S WORK TOGETHER",
   description:
     "I'm currently open for new projects and collaborations. Let's create something amazing that drives results.",
   mockupImage:
-    "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=900&q=80",
+    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1000&q=80",
+};
+
+export const footer = {
+  headlineStart: "Let's create",
+  headlineMiddle: "something great",
+  headlineAccent: "together.",
+  ctaButtonText: "Let's Connect",
+  ctaLink: "#contact",
+  watermarkTextTop: profile.firstName || "NSENGIYUMVA",
+  watermarkTextBottom: profile.lastName || "CLINTON",
+  tagline: `${profile.role || "Computer System & Architecture"} · Build · Innovate · Deliver`,
+  navLinks: [
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#home" },
+    { label: "Skills", href: "#projects" },
+    { label: "Projects", href: "#projects" },
+    { label: "Experience", href: "#projects" },
+    { label: "Services", href: "#projects" },
+    { label: "Reviews", href: "#reviews" },
+    { label: "Contact", href: "#contact" },
+  ],
+  socials: [
+    { name: "GitHub", icon: "Github", href: `https://${contact.website}` },
+    { name: "LinkedIn", icon: "Linkedin", href: "https://linkedin.com" },
+    { name: "Twitter", icon: "Twitter", href: "https://twitter.com" },
+    { name: "Instagram", icon: "Instagram", href: "https://instagram.com" },
+    { name: "YouTube", icon: "Youtube", href: "https://youtube.com" },
+  ],
+  copyright: `© ${new Date().getFullYear()} ${profile.firstName} ${profile.lastName}. All rights reserved.`,
 };

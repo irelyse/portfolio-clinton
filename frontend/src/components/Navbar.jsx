@@ -6,12 +6,12 @@ const Navbar = () => {
     <header className="px-[5%] relative z-30 pt-8">
       <div className="flex justify-between items-start">
         <div className="tagBottom">
-          <div className="text-brand-red">{profile.tagTop}</div>
-          <div>{profile.tagBottom}</div>
+          <div className="text-brand-blue font-bold tracking-wider">{profile.tagTop}</div>
+          <div className="text-brand-orange font-bold tracking-wider">{profile.tagBottom}</div>
         </div>
         <div className="flex lg:gap-4 md:gap-2 sm:gap-1 items-center availableBadge">
           {profile.availableBadge}
-          <Sparkles size={14} className="text-brand-red" />
+          <Sparkles size={14} className="text-brand-orange" />
         </div>
       </div>
     </header>

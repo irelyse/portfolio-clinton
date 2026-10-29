@@ -11,9 +11,20 @@ export default {
           border: "#262626",
         },
         brand: {
-          red: "#dc1f2e",
-          "red-dark": "#7a0d14",
-          "red-light": "#f0454f",
+          // Fallback aliases so any text-brand-red / bg-brand-red renders in the new palette
+          red: "#00d2ff",
+          "red-dark": "#0052d4",
+          "red-light": "#ff6b35",
+
+          // Electric Blue
+          blue: "#00d2ff",
+          "blue-dark": "#0052d4",
+          "blue-light": "#67e8f9",
+
+          // Sunrise Orange
+          orange: "#ff6b35",
+          "orange-dark": "#d9480f",
+          "orange-light": "#ff8f5a",
         },
       },
       fontFamily: {
@@ -26,7 +37,13 @@ export default {
       },
       backgroundImage: {
         "red-gradient":
-          "linear-gradient(180deg, #7a0d14 0%, #dc1f2e 60%, #f0454f 100%)",
+          "linear-gradient(135deg, #0052d4 0%, #00d2ff 35%, #ff6b35 75%, #ffa048 100%)",
+        "brand-gradient":
+          "linear-gradient(135deg, #0052d4 0%, #00d2ff 35%, #ff6b35 75%, #ffa048 100%)",
+        "electric-blue-gradient":
+          "linear-gradient(135deg, #0052d4 0%, #00d2ff 100%)",
+        "sunrise-orange-gradient":
+          "linear-gradient(135deg, #ff6b35 0%, #ffa048 100%)",
       },
     },
   },
