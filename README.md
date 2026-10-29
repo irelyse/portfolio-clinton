@@ -114,3 +114,4 @@ portfolio/
 - **MySQL** → Railway / Hostinger / freesqldatabase.com
 
 Deploy karte waqt `frontend/.env` me `VITE_API_URL` ko live backend URL se replace karna, aur backend `.env` me `CLIENT_URL` ko live frontend URL se.
+"# portfolio-clinton" 
